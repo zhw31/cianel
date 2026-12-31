@@ -1,11 +1,18 @@
 // @cianel/core:0.1.0 — Core metadata & semantic writing macros for cianel.
 // Compatible with Typst 0.15 HTML export, Bundle export, and PDF (paged) export.
 
+// Typst 0.14 omits the HTML APIs when compiling without the HTML feature.
+#let _is-html() = {
+  let t = dictionary(std).at("target", default: none)
+  t != none and t() == "html"
+}
+#let _html-mod() = dictionary(std).at("html", default: none)
+
 #let _in-frame = state("cianel-in-frame", false)
 
 #let _emit-meta(meta) = context {
-  if target() == "html" {
-    html.elem("meta", attrs: (name: "cianel-meta", content: json.encode(meta)))
+  if _is-html() {
+    _html-mod().elem("meta", attrs: (name: "cianel-meta", content: json.encode(meta)))
   } else {
     [#metadata(meta) <cianel-meta>]
   }
@@ -89,8 +96,8 @@
   )
 
   show line: it => context {
-    if target() == "html" and not _in-frame.get() {
-      html.elem("hr")
+    if _is-html() and not _in-frame.get() {
+      _html-mod().elem("hr")
     } else {
       it
     }
@@ -98,8 +105,8 @@
 
   // Typst 0.15 ignores math.overline during MathML export; emit a CSS-styled <mrow> overbar.
   show math.overline: it => context {
-    if target() == "html" and not _in-frame.get() {
-      html.elem("mrow", attrs: (class: "cianel-overline"), it.body)
+    if _is-html() and not _in-frame.get() {
+      _html-mod().elem("mrow", attrs: (class: "cianel-overline"), it.body)
     } else {
       it
     }
@@ -108,7 +115,7 @@
   // IMPORTANT: Never call `set document(...)` or `set page(...)` under HTML/bundle target,
   // because Typst 0.15 forbids `set document` inside `#document(...)` bundle members and warns on `set page`.
   // Wrapping `body` inside the paged branch prevents Typst from emitting a spurious page break after the title.
-  context if target() == "paged" {
+  context if not _is-html() {
     let author-list = if std.type(authors) == str { (authors,) } else { authors }
     set page(margin: (x: 2.2cm, y: 2.2cm))
     set text(size: 10.5pt)
@@ -129,15 +136,15 @@
     v(0.8em)
     body
   } else {
-    html.elem("meta", attrs: (name: "cianel-meta", content: json.encode(meta)))
+    _html-mod().elem("meta", attrs: (name: "cianel-meta", content: json.encode(meta)))
     body
   }
 }
 
 /// Horizontal divider that renders as <hr> in HTML and a subtle rule in PDF.
 #let hr() = context {
-  if target() == "html" {
-    html.elem("hr")
+  if _is-html() {
+    _html-mod().elem("hr")
   } else {
     line(length: 100%, stroke: 0.5pt + luma(180))
   }
@@ -145,8 +152,8 @@
 
 /// Unnumbered right-margin note in wide HTML layouts; inline note on mobile; footnote in PDF.
 #let marginnote(body) = context {
-  if target() == "html" {
-    html.elem("span", attrs: (class: "tl-marginnote", role: "note"), body)
+  if _is-html() {
+    _html-mod().elem("span", attrs: (class: "tl-marginnote", role: "note"), body)
   } else {
     footnote(body)
   }
@@ -208,15 +215,15 @@
 
 /// Restrained callout block (semantic <aside> in HTML, subtle left-rule block in PDF).
 #let callout(title: none, type: "note", body) = context {
-  if target() == "html" {
-    html.elem(
+  if _is-html() {
+    _html-mod().elem(
       "aside",
       attrs: (class: "tl-callout", "data-kind": type),
       {
         if title != none {
-          html.elem("div", attrs: (class: "tl-callout-title"), title)
+          _html-mod().elem("div", attrs: (class: "tl-callout-title"), title)
         }
-        html.elem("div", attrs: (class: "tl-callout-body"), body)
+        _html-mod().elem("div", attrs: (class: "tl-callout-body"), body)
       },
     )
   } else {
@@ -235,13 +242,13 @@
 
 /// Collapsible derivation/note block (<details> in HTML, bordered block in PDF).
 #let proof(title: "Show derivation", body) = context {
-  if target() == "html" {
-    html.elem(
+  if _is-html() {
+    _html-mod().elem(
       "details",
       attrs: (class: "tl-details"),
       {
-        html.elem("summary", title)
-        html.elem("div", attrs: (class: "tl-details-body"), body)
+        _html-mod().elem("summary", title)
+        _html-mod().elem("div", attrs: (class: "tl-details-body"), body)
       },
     )
   } else {

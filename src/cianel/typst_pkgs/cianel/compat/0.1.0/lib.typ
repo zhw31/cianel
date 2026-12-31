@@ -1,15 +1,22 @@
 // @cianel/compat:0.1.0 — HTML export compatibility shim for Typst Universe packages.
 
+// Typst 0.14 omits the HTML APIs when compiling without the HTML feature.
+#let _is-html() = {
+  let t = dictionary(std).at("target", default: none)
+  t != none and t() == "html"
+}
+#let _html-mod() = dictionary(std).at("html", default: none)
+
 #let in-frame = state("cianel-in-frame", false)
 
 /// Wrap coordinate-based graphics or grid/block packages (CeTZ, Fletcher, Lilaq, Zap,
 /// Lovelace, Gentle-Clues, etc.) so they render as crisp inline SVGs in HTML export
 /// and native vectors in PDF export.
 /// dark_mode: "auto" | "invert-hue" | "preserve" | "frame-bg"
-/// width: optional fixed box width (e.g. 400pt) for grid/block packages inside html.frame.
+/// width: optional fixed box width (e.g. 400pt) for grid/block packages inside the HTML frame.
 /// inline_div: set true when nesting inside `#figure(..., caption: [...]) <label>`.
 #let compat-frame(dark_mode: "auto", width: auto, caption: none, inline_div: false, body) = context {
-  if target() == "html" {
+  if _is-html() {
     let framed = {
       in-frame.update(true)
       if width != auto {
@@ -21,16 +28,16 @@
     }
     let tag = if inline_div { "div" } else { "figure" }
     let cls = if inline_div { "cianel-frame cianel-frame-inline" } else { "cianel-frame" }
-    html.elem(
+    _html-mod().elem(
       tag,
       attrs: (
         class: cls,
         "data-cianel-frame": dark_mode,
       ),
       {
-        html.elem("div", attrs: (class: "cianel-frame-body"), html.frame(framed))
+        _html-mod().elem("div", attrs: (class: "cianel-frame-body"), _html-mod().frame(framed))
         if caption != none and not inline_div {
-          html.elem("figcaption", attrs: (class: "cianel-frame-caption"), caption)
+          _html-mod().elem("figcaption", attrs: (class: "cianel-frame-caption"), caption)
         }
       },
     )
@@ -43,14 +50,14 @@
 
 /// Render inline vector/layout packages (e.g. whalogen chemical formulas) as crisp inline SVGs.
 #let compat-inline(dark_mode: "auto", body) = context {
-  if target() == "html" {
-    html.elem(
+  if _is-html() {
+    _html-mod().elem(
       "span",
       attrs: (
         class: "cianel-inline-frame",
         "data-cianel-frame": dark_mode,
       ),
-      html.frame({
+      _html-mod().frame({
         in-frame.update(true)
         body
         in-frame.update(false)
@@ -75,7 +82,7 @@
 
 /// Apply a paged/PDF-only show rule (e.g. Codly code frames) without interfering with HTML export.
 #let paged-only(rule) = body => context {
-  if target() == "paged" {
+  if not _is-html() {
     rule(body)
   } else {
     body
@@ -84,7 +91,7 @@
 
 /// Render distinct content for HTML web builds vs paged PDF exports.
 #let if-target(html: none, paged: none) = context {
-  if target() == "html" {
+  if _is-html() {
     html
   } else {
     paged
