@@ -113,7 +113,7 @@ Inline badge: #compat-inline(dark_mode: "preserve")[#box(stroke: 0.6pt, inset: 2
 
 ## Acknowledgements
 
-Thank you to [Typst](https://github.com/typst/typst) for expressive typesetting and native HTML and MathML export, and to [Touying](https://github.com/touying-typ/touying) for its work on presentations. Cianel's reading experience also draws on [Astro Theme Cactus](https://github.com/chrismwilliams/astro-theme-cactus), [Tufted-Blog-Template](https://github.com/Yousa-Mirage/Tufted-Blog-Template), [Maple Mono](https://github.com/subframe7536/maple-font), [ScholarPhi](https://doi.org/10.1145/3411764.3445648) (Head et al., CHI 2021), and [alphaXiv](https://www.alphaxiv.org/).
+Thank you to [Typst](https://github.com/typst/typst) for expressive typesetting and native HTML and MathML export, and to [Touying](https://github.com/touying-typ/touying) for its work on presentations. Cianel's reading experience also draws on [Astro Theme Cactus](https://github.com/chrismwilliams/astro-theme-cactus), [Tufted-Blog-Template](https://github.com/Yousa-Mirage/Tufted-Blog-Template), [LXGW WenKai](https://github.com/lxgw/LxgwWenKai), [Maple Mono](https://github.com/subframe7536/maple-font), [ScholarPhi](https://doi.org/10.1145/3411764.3445648) (Head et al., CHI 2021), and [alphaXiv](https://www.alphaxiv.org/).
 
 ## License
 
