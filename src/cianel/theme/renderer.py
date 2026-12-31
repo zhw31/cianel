@@ -308,7 +308,7 @@ class ThemeRenderer:
                 "meta": page.meta,
                 "title": title_str,
                 "description": page.meta.get("summary") or page.meta.get("tldr") or self.config["site"].get("description", ""),
-                "prose_font": page.meta.get("prose_font") or self.theme_cfg.get("prose_font", "mono"),
+                "prose_font": page.meta.get("prose_font") or self.theme_cfg.get("prose_font", "sans"),
                 "active_route": page.route,
                 "page_url": self._canonical_url(page.route),
                 "page_license": resolve_license(self.config, page.meta, page.route, base_path=self.base_path),
@@ -323,7 +323,7 @@ class ThemeRenderer:
             {
                 "title": vpage.context.get("title") or self.config["site"].get("title", "cianel"),
                 "description": vpage.context.get("description") or self.config["site"].get("description", ""),
-                "prose_font": self.theme_cfg.get("prose_font", "mono"),
+                "prose_font": self.theme_cfg.get("prose_font", "sans"),
                 "active_route": vpage.route,
                 "page_url": self._canonical_url(vpage.route),
                 "page_license": None,

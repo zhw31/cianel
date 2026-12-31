@@ -19,19 +19,19 @@
   --color-rule: color-mix(in oklch, var(--color-muted) 36%, transparent);
   --color-surface: color-mix(in oklch, var(--color-global-text) 4%, var(--color-global-bg));
 
-  /* Typography tokens (Maple Mono NF CN primary, instant local fallback) */
-  --font-mono: "Maple Mono NF CN", "Maple Mono NF", "Sarasa Term SC Nerd",
-               "Ubuntu Sans Mono", "Consolas", "LXGW WenKai Screen",
-               "Noto Sans SC", "HarmonyOS Sans SC", ui-monospace, monospace;
-  --font-sans: "Inter", "Noto Sans SC", "HarmonyOS Sans SC", "PingFang SC", system-ui, sans-serif;
-  --font-serif: "Source Serif 4", "LXGW WenKai Screen", "Noto Serif SC", Georgia, serif;
-  --font-ui: var(--font-mono);
-  --font-prose: var(--font-mono);
-  --font-math: "STIX Two Math", "Cambria Math", "Latin Modern Math", serif;
+  /* Typography tokens (strictly open-source SIL OFL-1.1 / GUST fonts) */
+  --font-mono: "Maple Mono NF CN", "Maple Mono NF", "JetBrains Mono",
+               "Sarasa Term SC Nerd", ui-monospace, monospace;
+  --font-sans: "LXGW WenKai Screen", "Inter", "Noto Sans CJK SC",
+               "Noto Sans SC", sans-serif;
+  --font-serif: "Source Serif 4", "Noto Serif CJK SC", "Noto Serif SC", serif;
+  --font-ui: var(--font-sans);
+  --font-prose: var(--font-sans);
+  --font-math: "STIX Two Math", "Latin Modern Math", serif;
 
   /* Reading rhythm (fluid measure & rails inherited from _base/core.css) */
-  --prose-font-size: 0.94rem;
-  --prose-line-height: 1.84;
+  --prose-font-size: 1rem;
+  --prose-line-height: 1.8;
   --color-mode-duration: 240ms;
 }
 

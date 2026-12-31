@@ -107,7 +107,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "theme": {
         "name": "qianmo",
         "color_mode": "auto",
-        "prose_font": "mono",  # "mono" | "sans" | "serif"
+        "prose_font": "sans",  # "sans" | "serif" | "mono"
         "margin_notes": True,
         "override_css": "themes/override/override.css",
         "override_templates": "themes/override/templates",
@@ -118,6 +118,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         },
         "fonts": {
             "webfont_css": [
+                "https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css",
                 "https://fontsapi.zeoseven.com/442/main/result.css",
             ],
         },

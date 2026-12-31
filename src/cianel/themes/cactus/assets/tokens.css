@@ -14,17 +14,17 @@
   --color-rule: color-mix(in oklch, var(--color-muted) 38%, transparent);
   --color-surface: color-mix(in oklch, var(--color-global-text) 4.2%, var(--color-global-bg));
 
-  --font-mono: "Maple Mono NF CN", "Maple Mono NF", "Sarasa Term SC Nerd",
-               "Ubuntu Sans Mono", "Consolas", "LXGW WenKai Screen",
-               "Noto Sans SC", "HarmonyOS Sans SC", ui-monospace, monospace;
-  --font-sans: "Inter", "Noto Sans SC", "HarmonyOS Sans SC", "PingFang SC", system-ui, sans-serif;
-  --font-serif: "Source Serif 4", "LXGW WenKai Screen", "Noto Serif SC", Georgia, serif;
-  --font-ui: var(--font-mono);
-  --font-prose: var(--font-mono);
-  --font-math: "STIX Two Math", "Cambria Math", "Latin Modern Math", serif;
+  --font-mono: "Maple Mono NF CN", "Maple Mono NF", "JetBrains Mono",
+               "Sarasa Term SC Nerd", ui-monospace, monospace;
+  --font-sans: "LXGW WenKai Screen", "Inter", "Noto Sans CJK SC",
+               "Noto Sans SC", sans-serif;
+  --font-serif: "Source Serif 4", "Noto Serif CJK SC", "Noto Serif SC", serif;
+  --font-ui: var(--font-sans);
+  --font-prose: var(--font-sans);
+  --font-math: "STIX Two Math", "Latin Modern Math", serif;
 
-  --prose-font-size: 0.94rem;
-  --prose-line-height: 1.82;
+  --prose-font-size: 1rem;
+  --prose-line-height: 1.76;
   --color-mode-duration: 240ms;
 }
 

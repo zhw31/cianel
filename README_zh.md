@@ -155,6 +155,7 @@ uv run cianel dev
 - **[Typst](https://github.com/typst/typst)** —— 以原生速度、优雅的脚本语言以及持续演进的 HTML/MathML 支持，让技术写作与数学表达回归纯粹与愉悦。
 - **[Astro Theme Cactus](https://github.com/chrismwilliams/astro-theme-cactus)** —— 以克制而耐看的极简骨架与 7 变量 OKLCH 配色接口，为 `cactus` 与 `qianmo` 主题奠定了温和沉静的视觉基线。
 - **[Tufted-Blog-Template](https://github.com/Yousa-Mirage/Tufted-Blog-Template)** —— 轻量的 Python 与 Typst 构建流程、Tufte 风格的边注，以及模板同步方式，都给了我们许多启发。
+- **[LXGW WenKai（霞鹜文楷）](https://github.com/lxgw/LxgwWenKai)**（SIL OFL-1.1）—— 为界面与正文提供温润耐读的开源中英文阅读字体。
 - **[Maple Font（`Maple Mono NF CN`）](https://github.com/subframe7536/maple-font)** —— 让代码与中英文混排都清晰、耐读。
 - **[Touying](https://github.com/touying-typ/touying)** —— 悉心耕耘 Typst 幻灯片生态，并探索面向网页端的交互式演示路径。
 - **[`uv`](https://github.com/astral-sh/uv)、[Jinja2](https://github.com/pallets/jinja) 与 [watchfiles](https://github.com/samuelcolvin/watchfiles)** —— 让 Cianel 的 Python 微内核得以保持轻盈、快速与可靠。

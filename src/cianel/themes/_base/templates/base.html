@@ -54,7 +54,7 @@
   {% for snippet in slots.get("head_end", []) %}{{ snippet | safe }}{% endfor %}
   {% endblock %}
 </head>
-<body data-prose="{{ prose_font | default('mono') }}">
+<body data-prose="{{ prose_font | default('sans') }}">
   {% include "partials/theme_chrome_top.html" %}
   <a class="tl-skip-link" href="#main">Skip to content</a>
   {% for snippet in slots.get("body_start", []) %}{{ snippet | safe }}{% endfor %}
