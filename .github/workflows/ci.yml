@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --extra dev
+      - run: uv run pytest -v
+
+  packaging:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --extra dev
+      - run: uv run python scripts/prepare_release.py check
+
+  universe-compat:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.14.0"
+      - name: Stage and compile template with Typst 0.14.0
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys, tempfile
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          import prepare_release as rel
+
+          version = rel.read_project_version(Path.cwd())
+          with tempfile.TemporaryDirectory(prefix="cianel_compat_") as tmp_str:
+              tmp = Path(tmp_str)
+              staged = rel.stage_preview_package(
+                  Path("typst-package"), tmp, version, include_thumbnail=True, require_all=True
+              )
+              out_pdf = tmp / "template.pdf"
+              proc = subprocess.run(
+                  [
+                      "typst",
+                      "compile",
+                      "--ignore-system-fonts",
+                      "--package-cache-path",
+                      str(tmp),
+                      str(staged / "template" / "main.typ"),
+                      str(out_pdf),
+                  ],
+                  check=False,
+              )
+              if proc.returncode != 0 or not out_pdf.is_file() or out_pdf.stat().st_size == 0:
+                  raise SystemExit(proc.returncode or 1)
+          PY

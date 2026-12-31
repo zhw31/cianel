@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.cianel-cache/
+_site/
+_pdf/
+uv.lock
+.DS_Store
+Thumbs.db
+RELEASING.md
+AGENTS.md

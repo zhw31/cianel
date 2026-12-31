@@ -1,0 +1,112 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      publish_testpypi:
+        description: "Publish built distributions to TestPyPI"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --extra dev
+      - run: uv run pytest -v
+      - run: uv build --out-dir dist-python
+      - name: Verify release metadata
+        shell: bash
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            uv run python scripts/prepare_release.py check --tag "${GITHUB_REF_NAME}" --dist-dir dist-python
+          else
+            uv run python scripts/prepare_release.py check --dist-dir dist-python
+          fi
+      - name: Export Typst Universe bundle
+        shell: bash
+        run: |
+          mkdir -p dist-typst
+          uv run python scripts/prepare_release.py export-universe /tmp/universe --bundle-tar "dist-typst/cianel-typst-universe-${GITHUB_REF_NAME:-dev}.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-distributions
+          path: dist-python/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: typst-universe-bundle
+          path: dist-typst/
+          if-no-files-found: error
+
+  pypi-publish:
+    needs: [build]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/cianel
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-distributions
+          path: dist-python/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist-python/
+
+  testpypi-publish:
+    needs: [build]
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_testpypi == true
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/cianel
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-distributions
+          path: dist-python/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist-python/
+          repository-url: https://test.pypi.org/legacy/
+
+  github-release:
+    needs: [build, pypi-publish]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-distributions
+          path: release-assets/
+      - uses: actions/download-artifact@v4
+        with:
+          name: typst-universe-bundle
+          path: release-assets/
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*

@@ -1,0 +1,17 @@
+[package]
+name = "cianel"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Hengwei Zhang <@zhw31>"]
+license = "MIT-0"
+description = "Dual-target HTML and PDF document, margin-note, and vector compatibility helpers for Cianel sites."
+homepage = "https://zhw31.github.io/cianel-template/"
+repository = "https://github.com/zhw31/cianel"
+keywords = ["blog", "static-site", "html", "sidenotes", "margin-notes", "slides", "documentation", "cianel"]
+categories = ["layout", "components", "utility"]
+compiler = "0.14.0"
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"
