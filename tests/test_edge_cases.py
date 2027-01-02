@@ -917,6 +917,20 @@ def test_security_route_traversal_and_scalar_author_pdf_and_types_overlay(tmp_pa
     assert isinstance(SearchPlugin(), SearchPlugin)
 
 
+def test_qianmo_popover_excludes_figure_and_loc_refs() -> None:
+    qianmo_dir = Path(__file__).resolve().parent.parent / "src" / "cianel" / "themes" / "qianmo" / "assets"
+    js = (qianmo_dir / "qianmo.js").read_text(encoding="utf-8")
+    css = (qianmo_dir / "qianmo.css").read_text(encoding="utf-8")
+
+    assert 'document.querySelectorAll(\'.tl-prose a[role="doc-biblioref"]\')' in js
+    assert 'a[href^="#loc-"]' not in js
+    assert 'target.tagName === "FIGURE"' not in js
+    assert 'img, svg, picture, video, audio, script, iframe, object, embed, form' in js
+    assert '.tl-prose [id^="loc-"]' in css and "scroll-margin-top:" in css
+    assert ".qm-popover math[display=\"block\"]" not in css
+    assert ".qm-popover .tl-table-wrap" not in css
+
+
 
 
 

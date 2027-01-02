@@ -50,7 +50,7 @@ html.qm-focus .tl-rail-left {
   pointer-events: none;
 }
 
-/* ScholarPhi / alphaXiv contextual reference preview popover */
+/* Bibliography citation preview popover */
 .qm-popover {
   position: fixed;
   z-index: 55;
@@ -75,8 +75,8 @@ html.qm-focus .tl-rail-left {
   margin-bottom: 0.25rem;
   letter-spacing: 0.02em;
 }
-.qm-popover math[display="block"] { margin: 0.35rem 0; font-size: 0.96em; }
-.qm-popover .tl-table-wrap { margin: 0.25rem 0; }
+.tl-prose figure[id],
+.tl-prose [id^="loc-"] { scroll-margin-top: 2rem; }
 
 /* Code block hover copy button */
 .qm-pre-wrap { position: relative; margin: 1rem 0; }

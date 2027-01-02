@@ -47,7 +47,7 @@
     });
   }
 
-  // 3. ScholarPhi / alphaXiv contextual reference preview popover
+  // 3. Bibliography citation preview popover (figure/table/section #loc- refs remain plain anchor links)
   const popover = document.getElementById("qm-popover");
   if (popover) {
     const hidePopover = () => { popover.hidden = true; popover.innerHTML = ""; };
@@ -68,27 +68,13 @@
       const target = document.getElementById(id);
       if (!target) return;
 
-      let label = "Reference";
-      let snippet = "";
-      if (link.getAttribute("role") === "doc-biblioref" || target.closest('[role="doc-bibliography"]')) {
-        label = "Citation";
-        const clone = target.cloneNode(true);
-        clone.querySelectorAll("script, style, [role='doc-backlink']").forEach((n) => n.remove());
-        snippet = clone.innerHTML.trim();
-      } else if (target.tagName === "FIGURE") {
-        const cap = target.querySelector("figcaption");
-        label = cap ? cap.textContent.split(/[:·.]/)[0].trim() : "Figure";
-        const clone = target.cloneNode(true);
-        clone.querySelectorAll("script, style").forEach((n) => n.remove());
-        snippet = clone.innerHTML.trim();
-      } else if (target.tagName === "MATH" || target.querySelector("math")) {
-        label = "Equation";
-        const mathEl = target.tagName === "MATH" ? target : target.querySelector("math");
-        snippet = mathEl ? mathEl.outerHTML : target.textContent.trim();
-      } else {
-        label = link.textContent.trim() || "Section";
-        snippet = target.textContent.trim().slice(0, 220);
+      if (link.getAttribute("role") !== "doc-biblioref" && !target.closest('[role="doc-bibliography"]')) {
+        return;
       }
+      const label = "Citation";
+      const clone = target.cloneNode(true);
+      clone.querySelectorAll("script, style, [role='doc-backlink']").forEach((n) => n.remove());
+      const snippet = clone.innerHTML.trim();
       if (!snippet) return;
 
       const labelEl = document.createElement("div");
@@ -96,7 +82,7 @@
       labelEl.textContent = label;
       const bodyEl = document.createElement("div");
       bodyEl.innerHTML = snippet;
-      bodyEl.querySelectorAll("script, iframe, object, embed, form").forEach((n) => n.remove());
+      bodyEl.querySelectorAll("img, svg, picture, video, audio, script, iframe, object, embed, form").forEach((n) => n.remove());
       bodyEl.querySelectorAll("*").forEach((el) => {
         [...el.attributes].forEach((attr) => {
           const name = attr.name.toLowerCase();
@@ -115,7 +101,7 @@
       positionPopover(link);
     };
 
-    document.querySelectorAll('.tl-prose a[role="doc-biblioref"], .tl-prose a[href^="#loc-"]').forEach((link) => {
+    document.querySelectorAll('.tl-prose a[role="doc-biblioref"]').forEach((link) => {
       if (link.closest('sup[role="doc-noteref"], sup[role="doc-backlink"]')) return;
       link.addEventListener("mouseenter", () => showPreview(link));
       link.addEventListener("focus", () => showPreview(link));
